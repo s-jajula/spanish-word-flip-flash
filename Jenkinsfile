@@ -40,7 +40,7 @@ pipeline {
         stage('deploy') {
             agent {
                 docker {
-                    image 'alpine'
+                    image 'node:22-bookworm-slim'
                     args '--platform linux/amd64'
                 }
             }
