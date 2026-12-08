@@ -1,6 +1,6 @@
 pipeline {
     agent any
-    
+
     options {
         ansiColor('xterm')
     }
@@ -26,10 +26,10 @@ pipeline {
                         docker {
                             image 'node:22-bookworm-slim'
                             args '--platform linux/amd64'
-                            reuseNode true
                         }
                     }
                     steps {
+                        sh 'npm ci'
                         // Unit tests with Vitest
                         sh 'npx vitest run --reporter=verbose'
                     }
