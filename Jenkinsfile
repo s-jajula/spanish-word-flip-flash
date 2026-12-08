@@ -9,7 +9,8 @@ pipeline {
         stage('build') {
             agent {
                 docker {
-                    image 'node:22-alpine'
+                    image 'node:22-bookworm-slim'
+                    args '--platform linux/amd64'
                 }
             }
             steps {
@@ -23,7 +24,8 @@ pipeline {
                 stage('unit tests') {
                     agent {
                         docker {
-                            image 'node:22-alpine'
+                            image 'node:22-bookworm-slim'
+                            args '--platform linux/amd64'
                             reuseNode true
                         }
                     }
@@ -39,6 +41,7 @@ pipeline {
             agent {
                 docker {
                     image 'alpine'
+                    args '--platform linux/amd64'
                 }
             }
             steps {
