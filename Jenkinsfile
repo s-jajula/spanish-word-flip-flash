@@ -63,5 +63,22 @@ pipeline {
                 echo 'Mock deployment was successful!'
             }
         }
+        
+        stage('e2e') {
+                    agent {
+                        docker {
+                            image 'mcr.microsoft.com/playwright:v1.54.2-jammy'
+                            args '--platform linux/amd64'
+                        }
+                    }
+                    environment {
+                        E2E_BASE_URL = 'https://spanish-cards.netlify.app/'
+                    }
+                    steps {
+                        sh 'npm ci'
+                        // End-to-End tests with Playwright
+                        sh 'npx playwright test'
+                    }
+                }
     }
 }
