@@ -34,6 +34,20 @@ pipeline {
                         sh 'npx vitest run --reporter=verbose'
                     }
                 }
+                stage('integration tests') {
+                    agent {
+                        docker {
+                            image 'mcr.microsoft.com/playwright:v1.54.2-jammy'
+                            args '--platform linux/amd64'
+                        }
+                    }
+                    steps {
+                        sh 'npm ci'
+                        // End-to-End tests with Playwright
+                        sh 'npx playwright test'
+                    }
+                }
+
             }
         }
 
